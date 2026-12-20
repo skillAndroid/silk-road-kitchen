@@ -5,7 +5,7 @@ and merged on its own.
 
 ## Phase 1 — Home screen
 - [ ] Remove the example code of the Expo template (`npm run reset-project`)
-- [ ] Tab bar with Home, Menu and My Bookings
+- [ ] Tab bar with Home, Menu and Bookings
 - [ ] Home screen as in `docs/wireframes/`: restaurant name, photo, opening
       hours, "Book a table" and "View menu" buttons
 
@@ -15,12 +15,36 @@ and merged on its own.
 - [ ] Dish details screen
 
 ## Phase 3 — Book a table
-- [ ] TODO: use your wireframes and the sequence diagram
+- [ ] Mock data for tables, following the `Table` class (number and seats)
+- [ ] "Book a table" screen: date, time, and number of guests (− and + buttons)
+- [ ] Function `isTableFree(table, date, time)` and a function that finds a free table for the guests
+- [ ] Show "time available" if a table is free; if not, suggest other times (as in the user flow decision)
+- [ ] Ask for the guest's name and phone, and create a `Booking` with status `requested`
 
 ## Phase 4 — Pre-order
-- [ ] TODO
+- [ ] "Add to order" button on the Dish details screen
+- [ ] Pre-order screen: dishes, quantities (− and +), subtotal and total in UZS
+- [ ] Rule: a pre-order is allowed only if the booking is at least 2 hours away
+- [ ] Function for the time when the kitchen must start cooking
+- [ ] If the booking is less than 2 hours away, show a short message that
+      pre-ordering is unavailable; allow the guest to continue with the table booking
+- [ ] "Skip pre-order" button so a guest can confirm a table without dishes
+- [ ] Confirm button: booking becomes `confirmed`; an optional pre-order is
+      attached to it, and a confirmation number is generated separately from
+      the internal booking id
+- [ ] When there is a pre-order, mock "send to kitchen" saves each dish and quantity
+- [ ] "Booking confirmed" screen with a confirmation number
 
-## Phase 5 — My Bookings
-- [ ] TODO
+## Phase 5 — Bookings
+- [ ] Save bookings on the phone with AsyncStorage
+- [ ] Bookings screen: list with date, time, guests, status and optional pre-order
+- [ ] "Cancel" button: status becomes `cancelled`, and the table is free again
+- [ ] Empty state: a clear message when there are no bookings
 
-Later (not planned yet): online payment, reviews, loyalty points.
+## Phase 6 — Polish
+- [ ] Check big buttons (at least 56 pixels high) and text size on every screen
+- [ ] Check the app on Android and on iPhone (Expo Go)
+- [ ] Take the final screenshot for eClass
+
+Ideas for after version 1 (not part of version 1): online payment, reviews,
+loyalty points.
