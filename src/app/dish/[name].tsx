@@ -1,11 +1,15 @@
-import { Link, useLocalSearchParams } from 'expo-router';
+import { Link, router, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { formatPrice, menuItems } from '@/data/menu';
+import { useBookings } from '@/context/booking-context';
+import { canPreOrder } from '@/features/bookings/order';
 
 export default function DishDetailsScreen() {
-  const { name } = useLocalSearchParams<{ name: string }>();
+  const { name, bookingId } = useLocalSearchParams<{ name: string; bookingId?: string }>();
+  const { bookings, updateBooking } = useBookings();
   const item = menuItems.find((menuItem) => menuItem.name === name);
+  const booking = bookings.find((currentBooking) => currentBooking.id === bookingId);
 
   if (!item) {
     return (
@@ -25,6 +29,27 @@ export default function DishDetailsScreen() {
       <Text style={styles.category}>{item.category}</Text>
       <Text style={styles.price}>{formatPrice(item.price)}</Text>
       <Text style={styles.preparation}>Preparation time: {item.preparationMinutes} minutes</Text>
+      {booking && canPreOrder(booking) && (
+        <Pressable
+          onPress={() => {
+            const existingItems = booking.preOrder?.items ?? [];
+            const existingItem = existingItems.find(
+              (orderItem) => orderItem.menuItem.name === item.name,
+            );
+            const items = existingItem
+              ? existingItems.map((orderItem) =>
+                  orderItem.menuItem.name === item.name
+                    ? { ...orderItem, quantity: orderItem.quantity + 1 }
+                    : orderItem,
+                )
+              : [...existingItems, { menuItem: item, quantity: 1 }];
+            updateBooking({ ...booking, preOrder: { items } });
+            router.back();
+          }}
+          style={styles.button}>
+          <Text style={styles.buttonText}>Add to order</Text>
+        </Pressable>
+      )}
       <BackToMenuButton />
     </View>
   );
