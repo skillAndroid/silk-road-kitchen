@@ -1,5 +1,5 @@
 import { Link, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { formatPrice } from '@/data/menu';
 import { preOrderTotal } from '@/features/bookings/order';
@@ -19,7 +19,7 @@ export default function BookingConfirmedScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>Booking confirmed</Text>
       <Text style={styles.confirmation}>Confirmation number: {booking.confirmationNumber}</Text>
       <Text style={styles.detail}>{booking.date} at {booking.time}</Text>
@@ -38,13 +38,13 @@ export default function BookingConfirmedScreen() {
       <Link href="/(tabs)" style={styles.doneLink}>
         <Text style={styles.doneText}>Done</Text>
       </Link>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 16,
