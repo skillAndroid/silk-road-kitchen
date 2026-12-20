@@ -36,10 +36,10 @@ and merged on its own.
 - [x] "Booking confirmed" screen with a confirmation number
 
 ## Phase 5 — Bookings
-- [ ] Save bookings on the phone with AsyncStorage
-- [ ] Bookings screen: list with date, time, guests, status and optional pre-order
-- [ ] "Cancel" button: status becomes `cancelled`, and the table is free again
-- [ ] Empty state: a clear message when there are no bookings
+- [x] Save bookings on the phone with AsyncStorage
+- [x] Bookings screen: list with date, time, guests, status and optional pre-order
+- [x] "Cancel" button: status becomes `cancelled`, and the table is free again
+- [x] Empty state: a clear message when there are no bookings
 
 ## Phase 6 — Polish
 - [ ] Check big buttons (at least 56 pixels high) and text size on every screen

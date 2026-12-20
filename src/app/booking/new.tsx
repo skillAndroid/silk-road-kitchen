@@ -15,7 +15,7 @@ function todayString() {
 }
 
 export default function NewBookingScreen() {
-  const { addBooking, bookings } = useBookings();
+  const { addBooking, bookings, isLoaded } = useBookings();
   const [date, setDate] = useState(todayString());
   const [time, setTime] = useState('19:00');
   const [guests, setGuests] = useState(2);
@@ -66,6 +66,14 @@ export default function NewBookingScreen() {
       table: availableTable,
     });
     router.push({ pathname: '/booking/pre-order', params: { bookingId } });
+  }
+
+  if (!isLoaded) {
+    return (
+      <View style={styles.container}>
+        <Text style={styles.helper}>Loading bookings…</Text>
+      </View>
+    );
   }
 
   return (
