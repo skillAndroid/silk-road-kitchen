@@ -23,7 +23,8 @@ guest contact details.
   existing in-memory booking has the same date and time. Choose the first
   free table with enough seats.
 - When the selected slot is full, show the next available times on the same
-  date in chronological order.
+  date in chronological order. If none are free, say no table is available for
+  that guest count on the selected date.
 - Require a non-empty name and phone number; no phone format validation is
   added to this demo.
 - Create a `requested` booking after a guest selects an available table and

@@ -21,12 +21,14 @@ export default function NewBookingScreen() {
   const [guests, setGuests] = useState(2);
   const [availableTable, setAvailableTable] = useState<Table | undefined>();
   const [alternatives, setAlternatives] = useState<string[]>([]);
+  const [checkedAvailability, setCheckedAvailability] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
 
   function checkAvailability(nextTime = time) {
     setTime(nextTime);
+    setCheckedAvailability(true);
     const table = findFreeTable(tables, bookings, date, nextTime, guests);
     setAvailableTable(table);
     setAlternatives(
@@ -40,6 +42,7 @@ export default function NewBookingScreen() {
     setGuests(safeGuests);
     setAvailableTable(undefined);
     setAlternatives([]);
+    setCheckedAvailability(false);
   }
 
   function submitBooking() {
@@ -77,6 +80,7 @@ export default function NewBookingScreen() {
           setDate(value);
           setAvailableTable(undefined);
           setAlternatives([]);
+          setCheckedAvailability(false);
         }}
         style={styles.input}
         value={date}
@@ -153,7 +157,11 @@ export default function NewBookingScreen() {
 
       {!!error && <Text style={styles.error}>{error}</Text>}
       {!availableTable && alternatives.length === 0 && (
-        <Text style={styles.helper}>Choose a date, time, and guest count, then check availability.</Text>
+        <Text style={styles.helper}>
+          {checkedAvailability
+            ? 'No table is available for this guest count on this date.'
+            : 'Choose a date, time, and guest count, then check availability.'}
+        </Text>
       )}
     </ScrollView>
   );
