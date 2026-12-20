@@ -22,8 +22,7 @@ wireframe and stakeholder decisions.
   11:00–23:00**.
 - Use a placeholder box for the restaurant photo; no photo asset is required.
 - **View menu** navigates to the Menu tab. Menu content is deferred to Phase 2.
-- **Book a table** navigates to a simple placeholder screen displaying
-  **Booking comes in Phase 3**.
+- **Book a table** opens the table-booking flow, added in Phase 3.
 - Until later phases are implemented, the Menu and Bookings tabs show
   “Menu comes in Phase 2” and “Bookings come in Phase 5”.
 - Answer to the reset script prompt: preserve the starter files under `/example`

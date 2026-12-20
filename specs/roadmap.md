@@ -15,11 +15,11 @@ and merged on its own.
 - [x] Dish details screen
 
 ## Phase 3 — Book a table
-- [ ] Mock data for tables, following the `Table` class (number and seats)
-- [ ] "Book a table" screen: date, time, and number of guests (− and + buttons)
-- [ ] Function `isTableFree(table, date, time)` and a function that finds a free table for the guests
-- [ ] Show "time available" if a table is free; if not, suggest other times (as in the user flow decision)
-- [ ] Ask for the guest's name and phone, and create a `Booking` with status `requested`
+- [x] Mock data for tables, following the `Table` class (number and seats)
+- [x] "Book a table" screen: date, time, and number of guests (− and + buttons)
+- [x] Function `isTableFree(table, date, time)` and a function that finds a free table for the guests
+- [x] Show "time available" if a table is free; if not, suggest other times (as in the user flow decision)
+- [x] Ask for the guest's name and phone, and create a `Booking` with status `requested`
 
 ## Phase 4 — Pre-order
 - [ ] "Add to order" button on the Dish details screen

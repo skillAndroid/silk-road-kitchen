@@ -9,8 +9,8 @@ The Phase 1 work is ready to merge when all of the following are true:
 4. Home displays “Silk Road Kitchen”, a photo placeholder box, “Open daily
    11:00–23:00”, and two buttons labelled “Book a table” and “View menu”.
    Each button is at least 56 pixels high and its label is at least 18 pt.
-5. **View menu** opens the Menu tab; **Book a table** opens the placeholder
-   screen with the Phase 3 message.
+5. **View menu** opens the Menu tab; **Book a table** opens the table-booking
+   form (added in Phase 3).
 6. Menu shows “Menu comes in Phase 2” and Bookings shows “Bookings comes in
    Phase 5”.
 7. Capture and retain a screenshot of the app for eClass.

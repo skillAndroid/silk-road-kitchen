@@ -17,7 +17,7 @@ export default function HomeScreen() {
       </View>
       <Text style={styles.hours}>Open daily 11:00–23:00</Text>
 
-      <Link href="/booking-placeholder" asChild>
+      <Link href="/booking/new" asChild>
         <Pressable style={styles.primaryButton}>
           <Text style={styles.primaryButtonText}>Book a table</Text>
         </Pressable>
