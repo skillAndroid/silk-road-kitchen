@@ -1,5 +1,5 @@
 import { Link, router, useLocalSearchParams } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { formatPrice, menuItems } from '@/data/menu';
 import { useBookings } from '@/context/booking-context';
@@ -13,15 +13,15 @@ export default function DishDetailsScreen() {
 
   if (!item) {
     return (
-      <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.container}>
         <Text style={styles.title}>Dish not found</Text>
         <BackToMenuButton />
-      </View>
+      </ScrollView>
     );
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView contentContainerStyle={styles.container}>
       <Text style={styles.title}>{item.name}</Text>
       <View style={styles.photoPlaceholder}>
         <Text style={styles.photoText}>{item.name} photo</Text>
@@ -51,7 +51,7 @@ export default function DishDetailsScreen() {
         </Pressable>
       )}
       <BackToMenuButton />
-    </View>
+    </ScrollView>
   );
 }
 
@@ -67,7 +67,7 @@ function BackToMenuButton() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 20,

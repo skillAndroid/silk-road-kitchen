@@ -42,7 +42,7 @@ and merged on its own.
 - [x] Empty state: a clear message when there are no bookings
 
 ## Phase 6 — Polish
-- [ ] Check big buttons (at least 56 pixels high) and text size on every screen
+- [x] Check big buttons (at least 56 pixels high) and text size on every screen
 - [ ] Check the app on Android and on iPhone (Expo Go)
 - [ ] Take the final screenshot for eClass
 
