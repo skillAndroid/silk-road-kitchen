@@ -22,18 +22,18 @@ and merged on its own.
 - [x] Ask for the guest's name and phone, and create a `Booking` with status `requested`
 
 ## Phase 4 — Pre-order
-- [ ] "Add to order" button on the Dish details screen
-- [ ] Pre-order screen: dishes, quantities (− and +), subtotal and total in UZS
-- [ ] Rule: a pre-order is allowed only if the booking is at least 2 hours away
-- [ ] Function for the time when the kitchen must start cooking
-- [ ] If the booking is less than 2 hours away, show a short message that
+- [x] "Add to order" button on the Dish details screen
+- [x] Pre-order screen: dishes, quantities (− and +), subtotal and total in UZS
+- [x] Rule: a pre-order is allowed only if the booking is at least 2 hours away
+- [x] Function for the time when the kitchen must start cooking
+- [x] If the booking is less than 2 hours away, show a short message that
       pre-ordering is unavailable; allow the guest to continue with the table booking
-- [ ] "Skip pre-order" button so a guest can confirm a table without dishes
-- [ ] Confirm button: booking becomes `confirmed`; an optional pre-order is
+- [x] "Skip pre-order" button so a guest can confirm a table without dishes
+- [x] Confirm button: booking becomes `confirmed`; an optional pre-order is
       attached to it, and a confirmation number is generated separately from
       the internal booking id
-- [ ] When there is a pre-order, mock "send to kitchen" saves each dish and quantity
-- [ ] "Booking confirmed" screen with a confirmation number
+- [x] When there is a pre-order, mock "send to kitchen" saves each dish and quantity
+- [x] "Booking confirmed" screen with a confirmation number
 
 ## Phase 5 — Bookings
 - [ ] Save bookings on the phone with AsyncStorage
